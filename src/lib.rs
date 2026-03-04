@@ -1,14 +1,11 @@
 #![no_std]
 
-use data::Aht10Data;
 /// Datasheet used for this driver : https://en.maritex.com.pl/product/attachment/147096/c5093eda6658ef654b651f3d5705c2ef
-/// It's very basic, and lot of information is missing.
-use embedded_hal as hal;
-use hal::blocking::{
-    delay::DelayMs,
-    i2c::{Read, Write},
-};
+/// It's very basic, and a lot of information is missing.
 
+use data::Aht10Data;
+use embedded_hal::delay::DelayNs;
+use embedded_hal::i2c::I2c;
 pub mod data;
 
 const AHT10_ADDRESS: u8 = 0x38;
@@ -46,7 +43,7 @@ pub struct AHT10<I2C> {
 
 impl<I2C, E> AHT10<I2C>
 where
-    I2C: Write<Error = E> + Read<Error = E>,
+    I2C: I2c<Error = E>,
 {
     pub fn new(i2c: I2C) -> Self {
         Self { i2c_dev: i2c }
@@ -80,7 +77,7 @@ where
     }
 
     /// Triggers and waits for measurements. This is a blocking function, which takes at least 70 ms (3 retries of 75ms each).
-    pub fn read_data<Delay: DelayMs<u16>>(
+    pub fn read_data<Delay: DelayNs>(
         &mut self,
         delay: &mut Delay,
     ) -> Result<Aht10Data, AhtError<E>> {
@@ -105,7 +102,7 @@ where
     }
 
     /// Reset the sensor. This is a blocking function, the reset takes 20ms. WARNING: You must re-initialize the sensor after the reset !
-    pub fn soft_reset<Delay: DelayMs<u16>>(
+    pub fn soft_reset<Delay: DelayNs>(
         &mut self,
         delay: &mut Delay,
     ) -> Result<(), AhtError<E>> {
