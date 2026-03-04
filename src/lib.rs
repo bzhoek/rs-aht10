@@ -1,7 +1,7 @@
 #![no_std]
 
-/// Datasheet used for this driver : https://en.maritex.com.pl/product/attachment/147096/c5093eda6658ef654b651f3d5705c2ef
-/// It's very basic, and a lot of information is missing.
+//! Datasheet used for this driver : https://en.maritex.com.pl/product/attachment/147096/c5093eda6658ef654b651f3d5705c2ef
+//! It's very basic, and a lot of information is missing.
 
 use data::Aht10Data;
 use embedded_hal::delay::DelayNs;
@@ -12,10 +12,13 @@ const AHT10_ADDRESS: u8 = 0x38;
 
 const AHT10_INIT_MODE_NORMAL: u8 = 0x00;
 
+#[allow(unused)]
 const AHT10_INIT_MODE_CYCLE: u8 = 0x20;
+#[allow(unused)]
 const AHT10_INIT_MODE_CMD: u8 = 0x40; // ???
 
 const AHT10_INIT_CALIBRATION_ON: u8 = 0x08;
+#[allow(unused)]
 const AHT10_INIT_CALIBRATION_OFF: u8 = 0x00;
 
 enum Aht10Commands {
